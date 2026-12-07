@@ -1,0 +1,6 @@
+{
+  "name": "Student Action Hub",
+  "description": "University student announcement aggregator that extracts deadlines and required actions, turns them into prioritized tasks, and guides students by performance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

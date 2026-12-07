@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  /* Base Root Font Size (scaled by text size setting: small 14px, medium 16px, large 18px) */
+  --root-font-size: 16px;
+  font-size: var(--root-font-size);
+
+  /* Strict Palette Variables (Default: Sky & Light Mode) */
+  --color-bg: #F8F9FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F5F8;
+  --color-border: #E3E7EE;
+  --color-text: #1F2937;
+  --color-muted: #6B7280;
+  --color-pastel-blue: #DCEBFA;
+  --color-primary-btn: #3B6FB6;
+  --color-primary-btn-hover: #2E5A97;
+  /* Status Colors: Calm & Distinct */
+  --color-urgent: #B42318;
+  --color-urgent-bg: #FEF3F2;
+  --color-soon: #B54708;
+  --color-soon-bg: #FFFAEB;
+  --color-done: #067647;
+  --color-done-bg: #ECFDF3;
+  --color-steady: #4B6584;
+  --color-steady-bg: #EEF2F6;
+
+  /* Spacing & Density Variables (rem based so they scale cleanly) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Dynamic Density Tokens */
+  --density-card-pad: 1rem;
+  --density-section-gap: 1.5rem;
+  --density-item-gap: 0.625rem;
+  --density-control-py: 0.5rem;
+  --density-control-px: 0.875rem;
+
+  /* Font Size Variables (rem based) */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 0.9375rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+
+  /* Normal App Font Everywhere (No Monospace) */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Visible Keyboard Focus for WCAG AA Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary-btn);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surface & utility classes bound to CSS variables */
+@layer components {
+  .sah-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--density-card-pad);
+    border-radius: 0.375rem;
+  }
+
+  .sah-card-interactive {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--density-card-pad);
+    border-radius: 0.375rem;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .sah-card-interactive:hover {
+    background-color: var(--color-surface-subtle);
+  }
+
+  .sah-input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 0.25rem;
+    padding: var(--density-control-py) var(--density-control-px);
+    font-size: var(--font-sm);
+  }
+
+  .sah-btn-primary {
+    background-color: var(--color-primary-btn);
+    color: #FFFFFF;
+    padding: var(--density-control-py) var(--density-control-px);
+    border-radius: 0.25rem;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    transition: background-color 120ms ease;
+  }
+
+  .sah-btn-primary:hover {
+    background-color: var(--color-primary-btn-hover);
+  }
+
+  .sah-btn-secondary {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: var(--density-control-py) var(--density-control-px);
+    border-radius: 0.25rem;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    transition: background-color 120ms ease;
+  }
+
+  .sah-btn-secondary:hover {
+    background-color: var(--color-surface-subtle);
+  }
+}
+
+
